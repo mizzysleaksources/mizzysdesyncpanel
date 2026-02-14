@@ -292,11 +292,11 @@ local function initializeESP()
 end
 
 local function CreateGUI()
-    if CoreGui:FindFirstChild("NVIDIADesyncUI") then CoreGui.NVIDIADesyncUI:Destroy() end
-    if player.PlayerGui:FindFirstChild("NVIDIADesyncUI") then player.PlayerGui.NVIDIADesyncUI:Destroy() end
+    if CoreGui:FindFirstChild("TransparentDesyncUI") then CoreGui.TransparentDesyncUI:Destroy() end
+    if player.PlayerGui:FindFirstChild("TransparentDesyncUI") then player.PlayerGui.TransparentDesyncUI:Destroy() end
 
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "NVIDIADesyncUI"
+    ScreenGui.Name = "TransparentDesyncUI"
     pcall(function() ScreenGui.Parent = CoreGui end)
     if not ScreenGui.Parent then ScreenGui.Parent = player.PlayerGui end
     ScreenGui.ResetOnSpawn = false
@@ -304,7 +304,7 @@ local function CreateGUI()
     local MainFrame = Instance.new("Frame")
     MainFrame.Name = "MainFrame"
     MainFrame.Parent = ScreenGui
-    MainFrame.BackgroundColor3 = Color3.fromRGB(10, 20, 10) -- Dark green
+    MainFrame.BackgroundTransparency = 1 -- Made transparent
     MainFrame.BorderSizePixel = 0
     MainFrame.Position = UDim2.new(0.5, -100, 0.5, -75) 
     MainFrame.Size = UDim2.new(0, 190, 0, 140)
@@ -338,7 +338,7 @@ local function CreateGUI()
     Title.Position = UDim2.new(0, 0, 0, 10)
     Title.Size = UDim2.new(1, 0, 0, 25)
     Title.Font = Enum.Font.GothamBold
-    Title.Text = "NVIDIA Desync"
+    Title.Text = "Transparent" -- Changed name
     Title.TextColor3 = Color3.fromRGB(118, 185, 0) -- NVIDIA Green
     Title.TextSize = 16
     Title.TextStrokeTransparency = 0.8
@@ -346,6 +346,7 @@ local function CreateGUI()
     local DesyncBtn = Instance.new("TextButton")
     DesyncBtn.Parent = MainFrame
     DesyncBtn.BackgroundColor3 = Color3.fromRGB(15, 30, 15) -- Dark green
+    DesyncBtn.BackgroundTransparency = 0.3 -- Semi-transparent
     DesyncBtn.Position = UDim2.new(0.1, 0, 0.3, 0)
     DesyncBtn.Size = UDim2.new(0.8, 0, 0.25, 0)
     DesyncBtn.Font = Enum.Font.GothamBold
@@ -373,6 +374,7 @@ local function CreateGUI()
     local AnimBtn = Instance.new("TextButton")
     AnimBtn.Parent = MainFrame
     AnimBtn.BackgroundColor3 = Color3.fromRGB(15, 30, 15) -- Dark green
+    AnimBtn.BackgroundTransparency = 0.3 -- Semi-transparent
     AnimBtn.Position = UDim2.new(0.1, 0, 0.6, 0)
     AnimBtn.Size = UDim2.new(0.8, 0, 0.25, 0)
     AnimBtn.Font = Enum.Font.GothamBold
@@ -395,51 +397,4 @@ local function CreateGUI()
             AnimBtn.TextColor3 = Color3.fromRGB(255, 255, 255) -- White text when active
             toggleAnimLoop(true)
         else
-            AnimBtn.BackgroundColor3 = Color3.fromRGB(15, 30, 15)
-            AnimBtn.TextColor3 = Config.ESPColor
-            toggleAnimLoop(false)
-        end
-    end)
-            
-    local dragging, dragInput, dragStart, startPos
-    MainFrame.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            dragging = true
-            dragStart = input.Position
-            startPos = MainFrame.Position
-            input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then dragging = false end
-            end)
-        end
-    end)
-
-    MainFrame.InputChanged:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-            dragInput = input
-        end
-    end)
-
-    UserInputService.InputChanged:Connect(function(input)
-        if dragging and input == dragInput then
-            local delta = input.Position - dragStart
-            MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-        end
-    end)
-end
-
-
-player.CharacterAdded:Connect(function()
-    task.wait(0.2)
-    initializeESP()
-    if Config.AnimDisable then
-        task.wait(0.5)
-        cacheOriginalAnimations()
-    end
-end)
-
-RunService.RenderStepped:Connect(function()
-    trackServerPosition()
-    updateESP()
-end)
-
-CreateGUI()
+            AnimBtn.BackgroundColor3 = Color3.from
